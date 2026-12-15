@@ -27,6 +27,7 @@ implementation.
 | **[Prior art](./research/06-prior-art.md)** | Dual funding, nolooking, and what this project adds |
 | **[Roadmap](./ROADMAP.md)** | Verification-led; the current phase evaluates constructions before implementing any |
 | **[Build and test](#build-and-test)** | Commands, including the LDK and Bitcoin Core integration tests |
+| **[Reproduce the results](./REPRODUCE.md)** | Every test and harness, step by step, with the output to expect |
 
 ---
 

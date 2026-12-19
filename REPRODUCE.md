@@ -22,7 +22,7 @@ four research harnesses. Each step states the output to expect.
 ## Requirements
 
 - git and bash
-- Rust 1.75 or later
+- Rust 1.78 or later. The library and its own tests need only 1.75.
 - Docker with Compose, for step 4
 - Python 3, for the mainnet harness in step 5
 - Internet access, for crates, the `bitcoin/bitcoin:28.0` image, and 31 mainnet

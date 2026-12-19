@@ -331,6 +331,8 @@ The regtest test defaults to `http://127.0.0.1:18443` with RPC credentials
 
 ## Run the research harnesses
 
+The three Rust harnesses need Rust 1.78 or later.
+
 ```bash
 cd research/adversarial-harness && ./run.sh   # partitioning attacks, seeded
 cd research/mainnet-baseline    && ./run.sh   # fetches 31 mainnet blocks, parses locally

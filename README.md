@@ -286,12 +286,13 @@ measurements the library does not yet deliver even that.
 Collaborative funding of a Lightning channel is not new. BOLT 2 channel
 establishment v2 has both peers contribute inputs and is live in Core Lightning and
 Eclair. [nolooking](https://github.com/payjoin/nolooking) has opened channels from
-inbound BIP-78 payjoins since 2022.
+inbound BIP-78 payjoins since 2022. A university manuscript proposes a close
+variant of this library's idea on LND and reports no test based on amounts.
 
-What this library adds is narrower: a construction in which the second party
-contributes an input and receives it back in full as change, taking on no channel
-balance and no capital lockup, over v1 channel establishment, so the peer needs no
-dual-funding support and no modification.
+What sets this library apart from dual funding and nolooking is narrower: a
+construction in which the second party contributes an input and receives it back in
+full as change, taking on no channel balance and no capital lockup, over v1 channel
+establishment, so the peer needs no dual-funding support and no modification.
 
 That is a difference in mechanism, not in privacy achieved — and the measurements
 above find it is the reason the construction does not work. See

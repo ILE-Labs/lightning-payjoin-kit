@@ -10,8 +10,10 @@ whether that construction actually delivers privacy.
   `ChannelManager` instances accept its funding outpoint and reach a usable
   channel, and Bitcoin Core accepts and mines its transactions on regtest.
 - **The privacy question it was built to answer is now settled**, and the answer is
-  a measured negative that generalises beyond this library. That result, and the
-  harnesses that produced it, are the project's main output to date.
+  a measured negative. It applies to any two-party open in which each side has one
+  input and one change output and the contributor gets their money back, not only to
+  this library. That result, and the harnesses that produced it, are the project's
+  main output to date.
 
 The library constructs and validates funding transactions. It does not open
 channels; channel state transitions remain the responsibility of the node
@@ -92,13 +94,14 @@ takes no channel balance.
 **Measurement finds that this construction can be partitioned by an observer with
 near-certainty, and that every remediation planned for it leaves it that way.**
 
-The reason is structural rather than arithmetic, which is what makes the result
-general. Write `V` for the contributor's input and `C` for their change. They pay
-only fees, so `|V − C| ≤ F`, the total transaction fee. The initiator pays for the
-channel, so their input and change differ by at least the capacity `K`. For every
-channel worth opening `K` is orders of magnitude larger than `F` — from about 33×
-at the least favourable corner tested to about 2,000× at the most common one. An
-observer sorts input/output pairs by absolute difference and takes the smallest.
+The reason is structural rather than arithmetic, so it holds for every open of this
+shape, whichever software builds it. Write `V` for the contributor's input and `C`
+for their change. They pay only fees, so `|V − C| ≤ F`, the total transaction fee.
+The initiator pays for the channel, so their input and change differ by at least
+the capacity `K`. For every channel worth opening `K` is orders of magnitude larger
+than `F` — from about 33× at the least favourable corner tested to about 2,000× at
+the most common one. An observer sorts input/output pairs by absolute difference
+and takes the smallest.
 
 Three consequences follow, and each is the point:
 

@@ -58,7 +58,7 @@ the source tree.
 ## Review Process
 
 - All PRs require at least one approval from a core maintainer.
-- CI must pass (tests, formatting, clippy).
+- Tests, formatting and clippy must pass. There is no CI yet, so run them locally.
 - Documentation must be updated if relevant.
 
 Thank you for helping us improve Bitcoin privacy!

@@ -1,6 +1,6 @@
 # Security Policy
 
-The `lightning-payjoin-kit` team takes the security of our cryptographic infrastructure and the privacy of Lightning Network users seriously. We appreciate your efforts to responsibly disclose your findings.
+The `lightning-payjoin-kit` team takes security and the privacy of Lightning Network users seriously. We appreciate your efforts to responsibly disclose your findings.
 
 ## Supported Versions
 
@@ -15,7 +15,7 @@ Currently, the library is under active development. Once stable versions are rel
 The scope of this security policy covers the core `lightning-payjoin-kit` Rust crate, specifically:
 - Payjoin protocol implementation and PSBT parsing
 - UTXO selection algorithms regarding privacy leaks
-- Async relay coordination mechanisms and encryption
+- Coordination between the two parties, meaning how their PSBTs are exchanged and checked
 - Any cryptographic key derivation or signature handling within the repository
 
 ## Out of Scope

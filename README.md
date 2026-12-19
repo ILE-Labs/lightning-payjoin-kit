@@ -10,8 +10,10 @@ whether that construction actually delivers privacy.
   `ChannelManager` instances accept its funding outpoint and reach a usable
   channel, and Bitcoin Core accepts and mines its transactions on regtest.
 - **The privacy question it was built to answer is now settled**, and the answer is
-  a measured negative that generalises beyond this library. That result, and the
-  harnesses that produced it, are the project's main output to date.
+  a measured negative. It applies to any two-party open in which each side has one
+  input and one change output and the contributor gets their money back, not only to
+  this library. That result, and the harnesses that produced it, are the project's
+  main output to date.
 
 The library constructs and validates funding transactions. It does not open
 channels; channel state transitions remain the responsibility of the node
@@ -92,13 +94,14 @@ takes no channel balance.
 **Measurement finds that this construction can be partitioned by an observer with
 near-certainty, and that every remediation planned for it leaves it that way.**
 
-The reason is structural rather than arithmetic, which is what makes the result
-general. Write `V` for the contributor's input and `C` for their change. They pay
-only fees, so `|V − C| ≤ F`, the total transaction fee. The initiator pays for the
-channel, so their input and change differ by at least the capacity `K`. For every
-channel worth opening `K` is orders of magnitude larger than `F` — from about 33×
-at the least favourable corner tested to about 2,000× at the most common one. An
-observer sorts input/output pairs by absolute difference and takes the smallest.
+The reason is structural rather than arithmetic, so it holds for every open of this
+shape, whichever software builds it. Write `V` for the contributor's input and `C`
+for their change. They pay only fees, so `|V − C| ≤ F`, the total transaction fee.
+The initiator pays for the channel, so their input and change differ by at least
+the capacity `K`. For every channel worth opening `K` is orders of magnitude larger
+than `F` — from about 33× at the least favourable corner tested to about 2,000× at
+the most common one. An observer sorts input/output pairs by absolute difference
+and takes the smallest.
 
 Three consequences follow, and each is the point:
 
@@ -283,12 +286,13 @@ measurements the library does not yet deliver even that.
 Collaborative funding of a Lightning channel is not new. BOLT 2 channel
 establishment v2 has both peers contribute inputs and is live in Core Lightning and
 Eclair. [nolooking](https://github.com/payjoin/nolooking) has opened channels from
-inbound BIP-78 payjoins since 2022.
+inbound BIP-78 payjoins since 2022. A university manuscript proposes a close
+variant of this library's idea on LND and reports no test based on amounts.
 
-What this library adds is narrower: a construction in which the second party
-contributes an input and receives it back in full as change, taking on no channel
-balance and no capital lockup, over v1 channel establishment, so the peer needs no
-dual-funding support and no modification.
+What sets this library apart from dual funding and nolooking is narrower: a
+construction in which the second party contributes an input and receives it back in
+full as change, taking on no channel balance and no capital lockup, over v1 channel
+establishment, so the peer needs no dual-funding support and no modification.
 
 That is a difference in mechanism, not in privacy achieved — and the measurements
 above find it is the reason the construction does not work. See
@@ -327,6 +331,8 @@ The regtest test defaults to `http://127.0.0.1:18443` with RPC credentials
 `LPK_COREPC_PASSWORD`.
 
 ## Run the research harnesses
+
+The three Rust harnesses need Rust 1.78 or later.
 
 ```bash
 cd research/adversarial-harness && ./run.sh   # partitioning attacks, seeded

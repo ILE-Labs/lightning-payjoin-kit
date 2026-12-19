@@ -151,6 +151,9 @@ back, so a third output is needed — is the same choice that causes the first.
 - Only the two-party case was examined. Anonymity is expected to scale with
   participants, and the batched multi-party construction named in T1 was not
   tested.
+- Only transactions in which each party has one input and one change output were
+  examined. A design that splits the change, for example into equal amounts, is not
+  covered.
 
 ## Reproducing
 

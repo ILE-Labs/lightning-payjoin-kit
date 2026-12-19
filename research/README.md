@@ -34,7 +34,10 @@ figure comes from a model rather than a measurement, it says so.
 
 ## How claims are labelled
 
-Every claim carries one of four labels, and none is promoted without new evidence.
+These are the four labels this record uses, and no claim is promoted without new
+evidence. So far only REFUTED has been applied: to the nine claims in
+`01-claims-corrections.md` and to two hypotheses in `mainnet-baseline/`. Labelling the
+rest is still to be done.
 
 - **VERIFIED** — supported by a specification, a peer-reviewed paper, pinned
   implementation source, or an experiment recorded here.

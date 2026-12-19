@@ -1,6 +1,6 @@
 # Sources
 
-Everything this record relies on. All accessed 2026-09-10.
+Everything this record relies on. All accessed 2026-09-10 unless noted.
 
 ## Specifications
 
@@ -33,6 +33,11 @@ Everything this record relies on. All accessed 2026-09-10.
   2017/1095; FC18 Bitcoin Workshop. <https://eprint.iacr.org/2017/1095>
   *Snapshot: 26 October 2017. Cited only for the definitions of dust and
   unprofitable outputs and their relation to fee rates.*
+- **Said, L., Mohamed, H., Salama, D., Mahmoud, N., *Extending PayJoin to Lightning
+  Channel Funding: A Practical Method for Obfuscating Channel Opens on the Bitcoin
+  Blockchain*.** Undated manuscript on the first author's university page, in an IEEE
+  template with the venue left blank. Accessed 2026-12-19.
+  <https://fci.stafpu.bu.edu.eg/Information%20Systems/1282/publications/Lamiaa%20Said%20El-Sayed%20Salem_Extending%20PayJoin%20to%20Lightning%20Channel%20Funding.pdf>
 
 ## Implementation source, pinned
 
@@ -47,6 +52,8 @@ Everything this record relies on. All accessed 2026-09-10.
   `docs/release-notes/release-notes-0.21.0.md`.
 - **payjoin/nolooking**, created 2022-07-24, last commit `ddb170ac89e5`
   2023-06-19. <https://github.com/payjoin/nolooking>
+- **ln-vortex/ln-vortex**, archived, last push 2023-09-18. README only. Accessed
+  2026-12-19. <https://github.com/ln-vortex/ln-vortex>
 
 ## Practitioner discourse
 

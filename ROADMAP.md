@@ -9,8 +9,8 @@ That ordering is deliberate. The previous roadmap scheduled implementation first
 and verification last, and the result was a working prototype built around a
 construction that measurement later showed could not deliver its privacy property.
 The harnesses in [`research/`](./research/) now exist, so a candidate construction
-can be evaluated in days rather than discovered to be unsound after a milestone
-has been spent on it.
+can be evaluated before it is built rather than discovered to be unsound after a
+milestone has been spent on it.
 
 The superseded schedule is kept at
 [`docs/ROADMAP.md`](./docs/ROADMAP.md) for the record.
@@ -39,10 +39,11 @@ reproducible with one command.
 
 V1 was the gate. V1 failed, and pivot trigger T1 was invoked on the evidence.
 
-Phase 0 also produced the reusable part: four harnesses, a mainnet structural
-baseline of 150,769 transactions, and a source record. Those are the foundation
-every later phase is measured against, and they are independent of which
-construction the project ends up choosing.
+Phase 0 also produced the reusable part: four harnesses, one of them a structural
+baseline of 150,769 mainnet transactions, and a source record. Those are the
+foundation every later phase is measured against. The attack harness and the baseline
+do not depend on which construction the project ends up choosing. The fee and timing
+harnesses measure this library's own code.
 
 ---
 
@@ -71,8 +72,8 @@ T1. The contributed value arrives as a payment the operator was receiving anyway
 so no counterpart output exists to pair against.
 
 **C4 · Applying the construction to splices rather than opens.** Splices run the
-same interactive transaction protocol and occur far more often than opens. If a
-construction works, the splice surface is larger and more recurrent.
+same interactive transaction protocol, so a construction that works for opens may
+carry over. How often splices happen compared with opens is not established.
 
 ### Exit gate
 

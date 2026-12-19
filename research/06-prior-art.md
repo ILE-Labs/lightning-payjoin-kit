@@ -26,13 +26,28 @@ posted as 2-of-2 P2SH or P2TR addresses." And: "New standard lightning protocols
 allow for payjoin output splicing and dual funded channels to achieve the common
 input assumption-busting result even without BIP 78 as well."
 
+**"Extending PayJoin to Lightning Channel Funding."** An undated manuscript by
+Said, Mohamed, Salama and Mahmoud, of Benha and Menoufia universities. Its test
+transactions are from October and November 2025. The second party adds inputs
+and an optional change output to a PSBT that opens an LND channel. It calls the
+result "statistically and structurally indistinguishable from an ordinary
+Bitcoin payment", scores 10 transactions of each type against the common-input
+heuristic, and reports no test based on amounts. In its published example the
+second party gets no change back, so the finding in this record does not apply
+to that transaction.
+
+**Vortex.** "Vortex is a tool to allow users to open lightning channels in a
+collaborative transaction when using lnd and Core Lightning." Its repository is
+archived, and the last push was on 2023-09-18.
+
 ## The delta
 
-Collaborative funding of a Lightning channel is not new. What this library adds is
-narrower: **a construction in which the second party contributes an input and
-receives it back in full as change, taking on no channel balance and no capital
-lockup, over v1 channel establishment, so the peer needs no dual-funding support
-and no modification.**
+Collaborative funding of a Lightning channel is not new. What sets this library
+apart from dual funding and nolooking is narrower: **a construction in which the
+second party contributes an input and receives it back in full as change, taking
+on no channel balance and no capital lockup, over v1 channel establishment, so
+the peer needs no dual-funding support and no modification.** The manuscript
+above describes a close variant.
 
 Each clause is doing work, and each distinguishes it from something:
 
